@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comarca Zafra-Río Bodión: guía de pueblos</title>
+<link href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#EFEBE0;--surface:#FAF8F2;--ink:#241F19;--muted:#5C5448;--green:#3B5A2A;--clay:#A4432A;--ochre:#C4953A;--line:#D5CEBD;--map:#E4DDC9;
+--head:"Rokkitt",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150F;--surface:#221F17;--ink:#F0EADB;--muted:#B9B09D;--green:#8DB26B;--clay:#E27F5F;--ochre:#DDB25A;--line:#3A3529;--map:#2A261B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150F;--surface:#221F17;--ink:#F0EADB;--muted:#B9B09D;--green:#8DB26B;--clay:#E27F5F;--ochre:#DDB25A;--line:#3A3529;--map:#2A261B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 var(--body)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.flag{height:18px;background:linear-gradient(#3B8A3A 0 33.3%,#fff 0 66.6%,#111 0)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.2rem}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+header.top{padding:2.2rem 0 1.4rem}
+header.top h1{font-size:clamp(2.6rem,9vw,5.2rem);font-weight:800;color:var(--green);letter-spacing:-.01em}
+header.top p{max-width:38rem;color:var(--muted);margin:.8rem 0 0;font-size:1.15rem}
+.mapbox{background:var(--map);border:1px solid var(--line);border-radius:6px;padding:.5rem;margin:1rem 0}
+svg{width:100%;height:auto;display:block}
+.dot{cursor:pointer}.dot circle{fill:var(--clay);fill-opacity:.85;stroke:var(--surface);stroke-width:2}
+.dot:hover circle,.dot:focus circle{fill:var(--green);stroke-width:4}
+.dot text{font:600 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--map);stroke-width:4px}
+.hint{font-size:.92rem;color:var(--muted);margin:.4rem 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none;margin:1rem 0 2rem}
+.chips a{display:block;padding:.35rem .8rem;border:1px solid var(--line);background:var(--surface);border-radius:99px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem}
+.chips a:hover{border-color:var(--clay);color:var(--clay)}
+.back{display:inline-block;margin:1.2rem 0 .4rem;color:var(--green);font-weight:600}
+.hero{background:var(--green);color:#F6F2E6;padding:2rem 0 1.6rem;border-bottom:6px solid var(--ochre)}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800}
+.hero p{margin:.5rem 0 0;opacity:.9}
+.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.6rem 0}
+.data div{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ochre);padding:.8rem 1rem;border-radius:4px}
+.data b{display:block;font:700 1.45rem var(--head);color:var(--green)}
+.data span{font-size:.88rem;color:var(--muted)}
+h2{font-size:1.9rem;font-weight:800;margin:2rem 0 .6rem;color:var(--green)}
+.sight{display:grid;grid-template-columns:1fr;gap:.8rem;margin:1rem 0;padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+@media(min-width:700px){.sight{grid-template-columns:260px 1fr}}
+.sight h3{font-size:1.4rem;color:var(--clay);margin-bottom:.3rem}
+.sight p{margin:0}
+.photo{min-height:150px;border:2px dashed var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.85rem;color:var(--muted);padding:.8rem;background:var(--bg)}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding:1.2rem 0 2rem;margin-top:2rem}
+
+.sat{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/10% 10%,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/10% 10%,var(--map);container-type:inline-size;margin:1rem 0 0}
+.sat img{position:absolute;display:block;max-width:none}
+.sat.small{max-width:560px}
+.pin{position:absolute;transform:translate(-50%,-50%);text-decoration:none;display:block;width:0;height:0}
+.pin i{position:absolute;left:0;top:0;width:max(9px,var(--d));height:max(9px,var(--d));transform:translate(-50%,-50%);border-radius:50%;background:var(--clay);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);opacity:.92}
+.pin:hover i,.pin:focus-visible i{background:var(--ochre);border-color:#fff}
+.pin span{position:absolute;top:0;transform:translateY(-50%);white-space:nowrap;font:600 clamp(10px,1.5cqw,14px) var(--body);color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 4px #000}
+.pin.r span{left:calc(max(9px,var(--d))/2 + 5px)}.pin.l span{right:calc(max(9px,var(--d))/2 + 5px)}
+.pin.one{width:18px;height:18px;border-radius:50%;background:var(--clay);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.satwarn{margin:.6rem 0 0;padding:.6rem .9rem;border-left:4px solid var(--ochre);background:var(--surface);font-size:.9rem;color:var(--muted)}
+.satwarn[hidden]{display:none}
+.coord{font-variant-numeric:tabular-nums}
+.land{fill:var(--map)}.grid line{stroke:var(--line);stroke-width:1;opacity:.6}
+.fi{max-width:46rem;padding-left:1.2rem}.fi li{margin:.3rem 0}
+.addinfo{margin:1rem 0;padding:1rem 1.2rem;border:2px dashed var(--ochre);border-radius:6px;background:var(--surface);max-width:46rem}
+.addinfo a{color:var(--clay);font-weight:600}
+.gm{display:inline-block;padding:.6rem 1rem;background:var(--green);color:#F6F2E6;border-radius:4px;text-decoration:none;font-weight:600}
+.info{max-width:46rem;padding-left:1.2rem}.info li{margin:.35rem 0}
+details.box{margin:.7rem 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+details.box summary{cursor:pointer;padding:.8rem 1rem;font:800 1.4rem var(--head);color:var(--green)}
+details.box>div{padding:0 1rem 1rem}
+details.box h3{font-size:1.25rem;color:var(--clay);margin:1rem 0 .2rem}
+details.box a,.note a,.info a{color:var(--clay)}
+.rt{margin:.7rem 0;max-width:46rem}.rt b{color:var(--green)}
+.agenda{background:#3B5A2A;color:#F6F2E6;border-top:6px solid var(--ochre);border-bottom:6px solid var(--ochre);padding:2.2rem 0 1.4rem;margin:1.4rem 0 1.6rem}
+.ag-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.ag-eyebrow{font:600 1rem var(--head);letter-spacing:.16em;text-transform:uppercase;color:#E8C877;margin:0}
+.agenda h2{color:#F6F2E6;font-size:clamp(2.3rem,6.5vw,4rem);margin:.1rem 0 0}
+.ag-arrows{display:flex;gap:.5rem}
+.ag-arrows button{width:44px;height:44px;border-radius:50%;border:2px solid #E8C877;background:transparent;color:#F6F2E6;font:700 1.6rem/1 var(--body);cursor:pointer;padding:0 0 .2rem}
+.ag-arrows button:hover{background:#E8C877;color:#241F19}
+.agenda :focus-visible{outline-color:#E8C877}
+.ag-track{--gap:1.1rem;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding:1.4rem 4px 1.3rem;margin:0 -4px;scrollbar-width:none}
+.ag-track::-webkit-scrollbar{display:none}
+.ag-card{flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);text-decoration:none;border-radius:4px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@media(min-width:640px){.ag-card{flex-basis:calc((100% - var(--gap))/2)}}
+@media(min-width:1000px){.ag-card{flex-basis:calc((100% - 3*var(--gap))/4)}}
+a.ag-card:hover,a.ag-card:focus-visible{box-shadow:0 0 0 3px #E8C877,0 8px 18px rgba(0,0,0,.4)}
+.ag-top{position:relative;height:160px;display:flex;align-items:flex-end;padding:.75rem 1rem;color:#fff;background:repeating-linear-gradient(135deg,rgba(255,255,255,.1) 0 14px,transparent 14px 28px),var(--bn)}
+.ag-top::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(#3B8A3A 0 33.3%,#fff 0 66.6%,#111 0)}
+.ag-ribbon{position:absolute;left:0;top:24px;display:flex;align-items:center;gap:.5rem;background:#241F19;color:#fff;padding:.45rem 1.5rem .45rem .8rem;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%)}
+.ag-ribbon b{font:800 2.3rem/1 var(--head)}
+.ag-ribbon span{font-size:.85rem;line-height:1.15;text-transform:capitalize}
+.ag-town{font:800 1.5rem/1.05 var(--head);text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.ag-body{padding:1rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.ag-body h3{font:700 1.3rem/1.15 var(--head);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
+.ag-sub{margin:0;font-size:.92rem;color:var(--muted)}
+.ag-when{margin:auto 0 0;padding-top:.5rem;font-size:.88rem;font-weight:600;color:var(--clay)}
+.ag-dots{display:flex;justify-content:center;gap:.9rem;margin:.3rem 0 .9rem}
+.ag-dots[hidden]{display:none}
+.ag-dots button{position:relative;width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgba(246,242,230,.45);cursor:pointer}
+.ag-dots button::after{content:"";position:absolute;inset:-8px}
+.ag-dots button[aria-current="true"]{background:#E8C877}
+.ag-note{font-size:.92rem;color:#E4DEC9;text-align:center;margin:.3rem auto 0;max-width:46rem}
+.ag-note a,.ag-more{color:#E8C877;font-weight:600}
+.ag-more{background:none;border:0;padding:0;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ag-track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<div id="app"></div>
+<script>
+/* img: añade aquí una foto como data:image/jpeg;base64,... en cada monumento */
+/* Datos: web oficial de la comarca (comarcazafrariobodion.es), su guía de rutas en autocaravana y fuentes públicas. Textos redactados de nuevo. */
+const T=[
+{id:"zafra",n:"Zafra",lat:38.4259,lon:-6.4162,alt:507,area:62.6,pop:16735,py:2025,
+ tel:"924 55 46 01",dir:"Pl. Pilar Redondo, 1",web:"zafra.es",
+ of:{dir:"Plaza de España, s/n",tel:"924 55 10 36",web:"turismo.zafra.es",hor:"lunes a sábado de 10 a 14 h y de 18 a 20 h; domingos y festivos de 10 a 14 h"},
+ h:"Capital de la comarca y cabeza del partido judicial. En su entorno hay pictogramas prehistóricos en la sierra del Castellar, un castro de la Edad del Bronce y varias villas romanas. Fernando III la conquistó en 1241 y en 1394 Enrique III la cedió, junto con La Parra, a Gómez Suárez de Figueroa, hijo del maestre de Santiago y origen del linaje de los condes y duques de Feria. Ese linaje levantó la muralla (1426-1449) y el Alcázar (1437). En 1453 Juan II le concedió la Feria de Ganado de San Miguel, antecedente de la actual Feria Internacional Ganadera. Alfonso XII le dio el título de ciudad en 1882; el Alcázar se declaró Conjunto Histórico-Artístico en 1931 y la población en 1965.",
+ s:[["Alcázar de los Duques de Feria","Castillo-palacio gótico del siglo XV, residencia de los duques de Feria y hoy Parador de Turismo. Su patio es de mármol blanco y los huéspedes pueden subir a las torres y las almenas."],
+  ["Plaza Grande y Plaza Chica","El corazón comercial de la ciudad, unido por el Arquillo del Pan. En una columna de la Plaza Chica hay grabada una vara de medir, la que usaban los comerciantes."],
+  ["Iglesia de la Candelaria","Antigua iglesia mayor, elevada a colegiata. Guarda un retablo pintado por Zurbarán."],
+  ["Arco del Cubo y muralla","Restos de la muralla medieval, con las puertas de Jerez y de Badajoz y el Arco del Cubo."],
+  ["Convento de Santa Clara","Monasterio de Santa María del Valle, panteón de los duques de Feria. Tiene un museo de arte sacro."],
+  ["Hospital de Santiago","Fundado a mediados del siglo XV por Lorenzo Suárez de Figueroa como «Hospital de la Salutación», es el mejor conservado de los tres hospitales que tuvo la villa. Se levantó sobre la primera residencia de los señores de Feria en Zafra. Lo más singular es su portada, con arco carpanel y alfiz de lacería mudéjar, hornacina conopial y un fresco italianizante de la Anunciación. Algunos autores lo consideran de estilo manuelino portugués."],
+  ["Convento del Rosario (Iglesia del Santísimo Cristo del Rosario)","Antiguo monasterio dominico, fundado hacia 1511 por María Manuel de Figueroa. La iglesia tiene tres naves y guarda una imagen muy venerada del Cristo del Rosario, de finales del siglo XVI."],
+  ["Torre de San Francisco","Único resto del antiguo convento franciscano, fundado a finales del siglo XV. Se reformó a fondo en 1575 y se deterioró tras el saqueo de 1808. Remata en una cúpula sencilla rodeada de cinco pequeños cupulines. Hoy tiene un pequeño parque con un panel informativo."]],
+ mus:["Museo de la Medicina y la Salud de Extremadura: calle Hermanos Álvarez Guerra, 1. Tel. 924 55 45 01."],
+ nat:["ZEPA urbana de Zafra y sierra del Castellar: zona protegida para las aves. En el casco urbano se ven cernícalo primilla, vencejos y cigüeña blanca; en los roquedos de la sierra, avión roquero y roquero solitario.","Presa de La Albuera (o del Castellar): zona de aguas tranquilas para piragüismo y paddle surf. Hacen falta autorizaciones de la Confederación Hidrográfica del Guadiana y de la Junta de Extremadura."],
+ ac:{t:"Área municipal con servicios, muy cerca del recinto ferial y a unos 800 m de la Oficina de Turismo.",ll:[38.42519,-6.41111]},
+ g:"Los productos del cerdo ibérico (jamón y charcutería) son los protagonistas en bares y restaurantes, y Zafra cuenta con un importante matadero de ibérico. El pestorejo, que la guía comarcal cita como especialidad de la zona, es otra buena opción.",
+ fi:["Bacanal de la Grasa (domingo de Carnaval).","Semana Santa. Romería del Aleluya (Domingo de Resurrección) y Romería de la Virgen de Belén (Domingo de Quasimodo).","Feria de Abril y Salón del Medio Ambiente (principios de abril).","Garbanzá y Romería de San Isidro (15 de mayo).","Feria de San Juan y fiesta «De la Luna al Fuego» (del 20 al 30 de junio en 2025, con el 24 como día central), con recreación del ambiente de la ciudad. La web comarcal la señala como Fiesta de Interés Turístico Regional.","Festival de Folklore (agosto).","Feria Internacional Ganadera, a finales de septiembre o principios de octubre (del 2 al 7 de octubre en 2025). Su origen es la Feria de Ganado de San Miguel, de 1453.","Fiesta de la Chaquetía (octubre)."],
+ v:"Lleva calzado cómodo, porque muchas calles están empedradas. La visita ocupa de medio día a un día completo. La Feria Internacional Ganadera se celebra a principios de octubre."},
+{id:"fuente-del-maestre",n:"Fuente del Maestre",lat:38.5289,lon:-6.45,alt:440,area:179.7,pop:6499,py:2025,
+ tel:"924 53 01 25",mail:"ayuntamiento@fuentedelmaestre.es",dir:"Plaza de España",web:"fuentedelmaestre.es",
+ h:"Conjunto Histórico declarado en 1998. Hay restos prehistóricos en su término y algunos autores sitúan su fundación hacia el 38 a. C., con el nombre de «Castra Vinaria». En época musulmana se llamó Fuente Roniel y tuvo una cerca de adobe. Alfonso IX de León la conquistó en el siglo XIII y quedó en la Orden de Santiago hasta el XIX, aunque hay indicios de presencia del Temple. El maestre Lorenzo Suárez de Figueroa le dio su nombre actual y se le atribuye el escudo. En el siglo XVI vivió su mayor auge; Felipe III la declaró villa exenta en 1606 y recibió el título de ciudad en 1899. Más de la mitad de su término es Tierra de Barros, y la vid y el olivo son la base de su economía.",
+ s:[["Fuente del Corro","Fuente cuadrada de mármol, del siglo XVI, en la plaza del Gran Maestre. Se cree que da nombre al pueblo."],
+  ["Plaza de España","Su empedrado dibuja un gran mosaico geométrico con el escudo del pueblo. Allí están el ayuntamiento y la iglesia de la Candelaria."],
+  ["Palacio del Gran Maestre","Fachada del antiguo palacio del maestre Lorenzo Suárez de Figueroa (siglo XV), con arquerías mudéjares de ladrillo. Hoy alberga la Escuela Municipal de Música y el Hogar del Pensionista."],
+  ["Parroquia de Nuestra Señora de la Candelaria","Iglesia de cruz latina que mezcla gótico-mudéjar, hispano-flamenco y renacimiento: torre mudéjar del siglo XV, capillas góticas del XVI y ábside renacentista de finales del XVI. La portada de la sacristía es plateresca y el retablo mayor, barroco, de la primera mitad del siglo XVIII."],
+  ["Convento de los Franciscanos","Fundado en 1645, de planta regular en torno a un claustro porticado con aljibe central y elementos barrocos. Su iglesia guarda dos capillas funerarias, la de los marqueses de Lorenzana (siglo XVII) y la de los Guzmán de Carvajal (siglo XVIII), y un grupo de la Virgen del Mayor Dolor de principios del XVIII."],
+  ["Torres de almazara","Torres de antiguas almazaras de los siglos XVII y XVIII."]],
+ mus:["Exposición permanente del pintor José Gordillo, en la Biblioteca Municipal Gómez-Sara (calle Corredera, 3). Tel. 924 53 01 24, ext. 361."],
+ nat:["Puente de Los Diez Ojos sobre el Guadajira, con un humedal donde se ven garzas y patos.","Rivera Guadajira y Rivera de Zafra: dehesas, charcas y bosque de galería entre La Lapa, Feria, Fuente del Maestre y Zafra. Es una zona muy recomendada para observar y fotografiar aves, como el águila real, la cigüeña negra, las garzas y los abejarucos."],
+ ac:{t:"No hay área específica. La guía comarcal recomienda aparcar fuera del casco urbano, en la EX-361 (carretera de Villalba), junto a la gasolinera, y evitar entrar con el vehículo al centro.",ll:[38.53022,-6.44367]},
+ g:"Las rosquillas de viento son el dulce más famoso del pueblo. La vid y el olivo son la base de su agricultura, así que el vino con denominación de origen de las bodegas de la zona y el aceite son buenas compras.",
+ fi:["San Isidro Labrador (15 de mayo).","Santiago Apóstol (25 de julio).","Fiestas del Santísimo Cristo (14 de septiembre)."],
+ v:"No te vayas sin probar las rosquillas de viento y el vino de la zona."},
+{id:"los-santos-de-maimona",n:"Los Santos de Maimona",lat:38.4489,lon:-6.3839,alt:526,area:108,pop:8088,py:2025,
+ tel:"924 54 43 68",mail:"info@lossantosdemaimona.org",dir:"C/ Dr. Fernández Santana, 1",web:"lossantosdemaimona.com",
+ of:{dir:"Plaza de España, 9 (Casa de la Cultura)",tel:"924 54 48 01 / 924 54 41 50",web:"piropoblanco.es",hor:"lunes a viernes de 8 a 14 h; en fechas señaladas abre también sábados y domingos por la tarde"},
+ h:"Segundo municipio más poblado de la comarca, a menos de 4 km de Zafra, conocido como «el piropo blanco de Extremadura» por sus fachadas encaladas. Los primeros asentamientos están en la sierra del Castillo y se remontan al Calcolítico; el Museo Municipal conserva pesas de telar y cuchillos de sílex de esa época. Los romanos pasaron por aquí por la Vía de la Plata. Hacia el año 712 se instaló un clan bereber, los Banu Maimun, que dejó su huella en el nombre, y el casco antiguo se alza sobre el Cabezo de Maimona. Rodrigo Íñiguez, maestre de la Orden de Santiago, la conquistó en 1240; fue encomienda de la Orden y alcanzó su mayor esplendor en el siglo XVI, la época de sus monumentos principales.",
+ s:[["Palacio de la Encomienda (Ayuntamiento)","Levantado entre 1515 y 1550 como palacio de encomienda de la Orden de Santiago, es uno de los mejor conservados. Tiene dos plantas, torres laterales de aspecto fortificado y un patio porticado con azulejería portuguesa, presidido por la escultura «Niña de la Paloma», de Mauricio Tinoco. Hoy es el Ayuntamiento."],
+  ["Iglesia parroquial de Nuestra Señora de los Ángeles","Del siglo XVI, de estilo gótico-renacentista y declarada Bien de Interés Cultural. Es la única iglesia de planta de salón del territorio. Guarda un retablo del siglo XVII con una Virgen de los Ángeles de estilo gótico."],
+  ["Hospital Convento de la Purísima Concepción","Lo fundó Álvaro de Carvajal entre 1592 y 1603 como hospital con iglesia para personas con pocos recursos, y en el siglo XVII pasó a ser convento de clausura. Tras la desamortización quedó en manos de particulares y hoy es una fábrica de pan. Su fachada es renacentista herreriana, con columnas dóricas y jónicas y escudos de los Carvajal."],
+  ["Santuario de Nuestra Señora de la Estrella","De finales del siglo XIII, gótico con añadidos renacentistas y barrocos. Se entra por un patio cerrado con rejería y rodeado de galerías con arcos. Está en la avenida del Santuario."],
+  ["Ermita de San Lorenzo","Construida en 1717. Su nave se divide en tres tramos con bóvedas de cañón y la cabecera lleva una cúpula con linterna. La portada principal es de mármol y la remata una espadaña con campana."],
+  ["Capricho de Cotrina","Casa de campo singular que Francisco González Grajera empezó a construir en 1989 y que sigue sin terminar. Es de piedra caliza, cemento y ladrillo, y está cubierta de teselas de azulejos de colores, con formas curvas y orgánicas que recuerdan a Gaudí. Se visita con reserva previa: tel. 651 023 004, gaudiextremadura.es."]],
+ mus:["Museo Municipal, en la Casa Henestrosa: conserva piezas prehistóricas de la zona, como pesas de telar y cuchillos de sílex."],
+ nat:["Pinar de la sierra de San Cristóbal, con rutas señalizadas de senderismo y BTT.","Sierra de los Olivos (LIC): entre marzo y mayo se pueden ver orquídeas silvestres. Están protegidas: no hay que tocarlas ni recogerlas.","Norias y molinos en las huertas que rodean el pueblo."],
+ ac:{t:"Área de autocaravanas a las afueras. Hasta la plaza de España hay un paseo llano de algo más de 1,5 km.",ll:[38.44231,-6.37283]},
+ g:"El pastelón de Los Santos es el dulce típico: hojaldre con crema y almendras. La economía del pueblo gira en torno a las bodegas y las almazaras, así que el vino y el aceite son buenas compras.",
+ fi:["Carnavales y Semana Santa.","San Isidro (15 de mayo).","Feria y Fiestas de Agosto (del 1 al 3 de agosto en 2025).","Fiesta de la Vendimia (última semana de agosto) y Jornadas de la Uva Eva Beba, con festival flamenco.","Fiestas patronales de la Virgen de la Estrella (8 y 9 de septiembre)."],
+ v:"Para entrar en la iglesia de Nuestra Señora de los Ángeles conviene avisar antes a la Oficina de Turismo, y el Capricho de Cotrina solo se visita con reserva. Está junto a Zafra, así que combina bien en una misma jornada."},
+{id:"burguillos-del-cerro",n:"Burguillos del Cerro",lat:38.38,lon:-6.5905,alt:406,area:187.5,pop:2940,py:2025,
+ tel:"924 54 14 11",dir:"Pl. Altozano, 2",web:"burguillosdelcerro.es",
+ of:{dir:"C/ Nuestra Señora de Guadalupe, 3",tel:"924 54 12 16",web:"turismoburguillosdelcerro.com",hor:"lunes a viernes de 9 a 14 h; sábados y domingos de 11 a 14 h y de 18 a 20:15 h"},
+ h:"El municipio más extenso de la comarca, con 187,5 km². Nació de la unión de varios núcleos en torno a ermitas como San Coronado, San Vicente y San Lázaro. En el siglo XIII fue un asentamiento importante de la Orden del Temple, que ocupó el territorio en 1229 y tuvo aquí su propio castillo. Tras disolverse la Orden en 1312 pasó a ser señorío, y en 1393 lo recibió Diego López de Zúñiga, de la Casa de Béjar, que lo mantuvo hasta el siglo XIX. Su mayor auge llegó en el siglo XVI y en los siglos XVII y XVIII sufrió saqueos durante las guerras con Portugal. Está incluido entre los pueblos más bonitos de Badajoz por su castillo y su puente medieval.",
+ s:[["Castillo de Burguillos del Cerro","Lo levantaron los templarios en el siglo XIII sobre una fortaleza musulmana y después pasó a los duques de Béjar. Su acceso es libre y está siempre abierto. Desde la iglesia de Santa María son 10 o 15 minutos de subida a pie, con buenas vistas."],
+  ["Puente medieval","De época medieval y fecha incierta, quizá levantado sobre uno anterior. Tiene tres arcos de medio punto, el central más grande, y un perfil alomado. En el siglo XVI ya se le llamaba «Puente Viejo» y en 1669 el concejo aprobó una reparación a fondo. Está a las afueras, cerca de un desvío de la Ruta de la Plata y de la Cañada Real."],
+  ["Iglesia de Santa María de la Encina","Antigua iglesia de aspecto de fortaleza, de origen templario según la guía comarcal. Tiene un ábside cuadrado de muros lisos, tres naves y cubierta de madera sobre arcos apuntados. En el siglo XVIII dejó de ser iglesia y pasó a ser cementerio. Hoy alberga el Centro de Interpretación de la Arquitectura Popular Extremeña."],
+  ["Iglesia de San Juan Bautista","Su elemento más antiguo es una qubba musulmana de los siglos X-XI, alrededor de la cual los templarios levantaron un templo; a finales del XIV pasó a ser capilla funeraria. Tiene una nave con ábsides y cúpula nervada, tres capillas en el muro de la epístola (una es la qubba) y una torre campanario adosada. Hoy es el Centro de Interpretación de la Orden del Temple."],
+  ["Casa del Corregidor y Cárcel Real","Edificio del siglo XVI en la Plaza Alta, de sillería y ladrillo, con un patio de galerías porticadas, un aljibe y las mazmorras que hicieron de cárcel. Hoy es un centro cultural con cuatro museos: etnográfico, minero (con una sala de minerales fluorescentes), arqueológico (piezas de la Edad del Hierro) y uno dedicado al tallista Antonio Castuera Hernández."],
+  ["Ermita de la Misericordia","Pequeño santuario de una sola nave con bóveda baja, de mediados del siglo XVI aproximadamente. Su altar está dedicado a la Virgen de la Misericordia. Está en la plaza de la Misericordia."]],
+ mus:["Casa del Corregidor y Cárcel Real (Plaza Alta): museos etnográfico, minero, arqueológico y del tallista Antonio Castuera. Tel. 924 54 14 11.","Centro de Interpretación de la Orden del Temple (antigua iglesia de San Juan Bautista): abre sábados y domingos de 12 a 14 h y de 18 a 20:15 h. Tel. 924 54 12 16.","Centro de Interpretación de la Arquitectura Popular Extremeña (antigua iglesia de Santa María de la Encina): abre de martes a domingo, de 10 a 14 h y de 16 a 19 h, y cierra los lunes. Tel. 924 02 98 21."],
+ nat:["Embalse de Burguillos, con paseo hasta la presa."],
+ ac:{t:"La guía comarcal anunciaba un área con todos los servicios, de apertura inminente. Hasta entonces, se puede aparcar en la avenida de la Paz.",ll:[38.37689,-6.59106]},
+ g:"El espárrago es el producto estrella dentro de una cocina tradicional. Cada abril se celebra la Feria del Espárrago.",
+ fi:["Feria del Espárrago (abril; del 4 al 6 en 2025).","San Gregorio, patrón (9 de mayo).","San Isidro (15 de mayo).","San Juan (24 de junio).","Perpetuo Socorro (9 de julio).","Ferias y fiestas de San Lorenzo (del 10 al 12 de agosto).","Nuestra Señora de la Misericordia (7 de septiembre).","Fiestas del Santo Cristo (13 y 14 de septiembre)."],
+ v:"Su castillo y su puente medieval son las dos paradas principales. Confirma los horarios de los museos antes de ir."},
+{id:"puebla-de-sancho-perez",n:"Puebla de Sancho Pérez",lat:38.3981,lon:-6.4,alt:526,area:56.7,pop:2634,py:2025,
+ tel:"924 57 54 57",dir:"Pl. España, 1",web:"puebladesanchoperez.com",dem:"peranos",
+ of:{dir:"Plaza de España, 1",tel:"924 57 52 09",web:"puebladesanchoperez.com"},
+ h:"A solo 3,5 km de Zafra, entre las sierras del Castellar y de Los Santos, en una zona de dehesa. Durante el Antiguo Régimen fue encomienda de la Orden de Santiago y, con la desamortización de Mendizábal, pasó a manos particulares. Hasta 1873 dependió del priorato de San Marcos de León y desde 1834 pertenece al partido judicial de Zafra. Su plaza de toros cuadrada, junto a la ermita de Belén, está considerada la más antigua de España. Sus vecinos son los «peranos» y en la comarca se les conoce con el apodo de «zorros».",
+ s:[["Bodega Medina","Bodega que ofrece visitas y catas."],
+  ["Balneario de El Raposo","A unos 6 km del pueblo, al otro lado de la autovía, junto al arroyo de las Torrecillas. Sus aguas son bicarbonatadas, cálcicas y magnésicas, y se declararon de utilidad pública en 1926. Su origen se remonta a 1860: cuenta la historia que un cerdo con las patas enfermas se metió en una charca y se curó, y desde entonces se usaron sus lodos y sus aguas. Hoy funciona como hotel con spa; hay que reservar cualquier tratamiento."],
+  ["Iglesia parroquial de Santa Lucía","Se levantó durante el siglo XVI sobre una construcción del XV, de la que procede su torre mudéjar de planta cuadrada, con el cuerpo inferior de mampostería y portada de arco apuntado, y los superiores de ladrillo con filigranas. Tiene tres campanas traídas de Toledo. La entrada principal, de mármol blanco, está en el lado de la epístola y lleva una venera con la imagen de santa Lucía."],
+  ["Ermita de Nuestra Señora de Belén","Nace en el siglo XV y se reconstruyó en el XVIII. Se entra por un patio porticado con arcos de medio punto. Tiene una sola nave de tres tramos con bóvedas de cañón y, en la capilla mayor, el camarín de la Virgen de Belén. El camino de acceso es un calvario con catorce cruces."],
+  ["Plaza de toros cuadrada","Adosada a la ermita de Belén, está considerada la más antigua de España y sigue en uso. Las fuentes no coinciden en su fecha, que sitúan entre los siglos XI y XIV. Tiene graderíos, y en el lado de la ermita un pórtico de arcos de medio punto con el palco de la presidencia y una grada para la banda. Sobre él hay una ventana de forja desde la que, según la web comarcal, los frailes veían los festejos."]],
+ nat:["La ermita de Belén y la plaza de toros están en un paraje natural, con parque y merenderos."],
+ ac:{t:"No hay área específica. Se puede aparcar en la carretera de Medina, cerca de la parada de autobuses.",ll:[38.39542,-6.39636]},
+ g:"Migas, caldereta y embutidos, acompañados de vino local. Varias bodegas de la zona, de la D.O. Ribera del Guadiana (subzona Matanegra), ofrecen visitas y experiencias enoturísticas.",
+ fi:["Carnaval (febrero) y Semana Santa.","El Torrisco o Domingo de Quasimodo (el domingo siguiente al de Resurrección), con romería en torno a la ermita de Belén. También se le llama «La Gira».","Romería de San Isidro (15 de mayo).","Semana del Emigrante (primera semana de agosto según el calendario comarcal).","Fiestas patronales de Nuestra Señora de Belén (del 7 al 9 de septiembre, con el 8 como día de la patrona)."],
+ v:"Sirve de base tranquila para visitar Zafra. Si vas el Domingo de Quasimodo, no te pierdas la romería de La Gira en la ermita de Belén."},
+{id:"alconera",n:"Alconera",lat:38.3973,lon:-6.4767,alt:515,area:32.7,pop:748,py:2025,
+ tel:"924 57 00 07",mail:"ayuntamiento@alconera.es",dir:"Pl. España, 1",web:"alconera.es",
+ h:"Entró en el condado de Feria a mediados del siglo XV, hacia 1460. La línea de tren Zafra-Jerez de los Caballeros abrió en 1936 y el pueblo llegó a tener estación; la prolongación hasta Villanueva del Fresno y Portugal nunca se completó y hoy solo circulan trenes de mercancías. Vive de la agricultura y de la industria del cemento.",
+ s:[["Iglesia de San Pedro Apóstol","En la Plaza de España. Su torre lleva una espadaña, y bajo ella se abre una portada de arco apuntado con dovelas, sobre la que está el escudo de los duques de Feria. Tiene una nave de cuatro tramos con bóvedas de cañón, una cabecera cuadrangular y dos capillas con cúpula. Guarda las imágenes de San Pedro Mártir de Verona y de la Virgen de los Dolores, patronos del pueblo."],
+  ["Casa de los Duques de Feria","Casa solariega del siglo XV en la plaza del Magisterio que conserva en su fachada el escudo nobiliario de la familia. Hay más casas solariegas en las calles San Pedro y Zurbarán."],
+  ["Hornos de cal","Tradicionales hornos de piedra, característicos del pueblo."],
+  ["La Canal","Complejo turístico a las afueras. Un manantial alimenta piscinas escalonadas: una de tamaño olímpico, otra infantil con toboganes y una de spa. Tiene zonas verdes, merenderos, restaurante y casas rurales, y un camping en proyecto. Se visita sobre todo en los meses de más calor."]],
+ nat:["Orquídeas silvestres: las especies más escasas de la comarca aparecen cerca de Alconera y de La Lapa. La mejor época es la primavera, y hay que mirarlas sin tocarlas."],
+ ac:{t:"No hay área específica. Se puede aparcar junto al pabellón polideportivo.",ll:[38.39717,-6.47789]},
+ g:"Cada 8 de septiembre, Día de Extremadura, el garbanzo es el protagonista de «La Garbanzá en la Canal». En el complejo de La Canal hay restaurante.",
+ fi:["San Pedro Mártir de Verona (29 y 30 de abril), con un paso militar de tres jóvenes en honor al patrón.","San Isidro (mediados de mayo).","Virgen de los Dolores (15 de agosto).","Día de Extremadura, «La Garbanzá en la Canal» (8 de septiembre)."],
+ v:"Queda a 6 km de Zafra."},
+{id:"la-morera",n:"La Morera",lat:38.5469,lon:-6.6542,alt:423,area:43.4,pop:707,py:2024,
+ tel:"924 69 61 36",mail:"secretaria@lamorera.es",dir:"Plaza de España, 1",web:"lamorera.es",
+ h:"Está entre la Tierra de Barros y las sierras del suroeste, en un valle rodeado por las sierras de María Andrés, Sierra Gorda y Ruiz Vázquez. Pudo reconquistarse en 1241, en una expedición de Rodrigo Íñiguez, maestre de Santiago. Hasta 1441 estuvo rodeada de tierras del señor de Feria, aunque dependía del obispado de Badajoz, y después pasó al señorío de Feria por concesión de Juan II. En el siglo XVIII se llamaba Carpio de Mérida y tenía unos 300 vecinos. Alcanzó unos 1.400 habitantes hacia 1960 y la emigración los redujo a la mitad. Es uno de los pueblos más al noroeste de la comarca.",
+ s:[["Sierra de María Andrés","Espacio natural protegido a unos 4 km del pueblo. La ruta circular por la Sierra Caliza mide 13,66 km, tiene dificultad moderada y puede empezar en La Morera o en La Parra. Atraviesa monte mediterráneo con muchas orquídeas silvestres."],
+  ["Iglesia parroquial de San Lorenzo Mártir","A las afueras del pueblo y de gran tamaño. Tiene una cabecera amplia, una nave más pequeña y una torre sin terminar. Su portada de ladrillo es de estilo mudéjar. Para visitarla hay que avisar al Ayuntamiento. El pueblo tiene además las ermitas de San Juan Bautista y de Nuestra Señora de los Remedios."],
+  ["Olivo de la Tapada (La Oliva)","Olivo centenario declarado Árbol Singular de Extremadura. Mide unos 7 m de alto y más de 10 m de perímetro en la base. Está en un olivar a 1,5 km del pueblo, por un camino sin asfaltar."],
+  ["Puente de origen medieval","Está en la carretera de Santa Marta."],
+  ["Molino de la calle Cristóbal Colón","Antiguo molino reconvertido en Agencia de la Lectura."]],
+ nat:["Ruta por la Sierra Caliza (sierra de María Andrés): 13,66 km, circular, dificultad moderada. Se sube por un antiguo camino que parte de un horno de cal, se pasa junto a las ruinas de la ermita de San Pedro y se baja entre almendros y olivos hasta La Parra."],
+ ac:{t:"No hay área específica. Se puede aparcar en la avenida La Carrera (antigua calle Lucha) y ir al olivo a pie o en bicicleta.",ll:[38.54806,-6.65367]},
+ g:"El pistacho tiene su propia fiesta: la Fiesta del Pistacho, a principios de octubre. Todavía no tenemos documentado ningún plato propio del pueblo.",
+ fi:["Carnavales y Semana Santa. Romería del Domingo de Resurrección.","Romería de San Isidro (15 de mayo).","San Lorenzo Mártir, patrón (del 9 al 12 de agosto).","Fiestas del Santísimo Cristo de los Reyes (del 13 al 16 de septiembre).","Fiesta del Pistacho (primera semana de octubre)."],
+ v:"Para ver el olivo, ve a pie o en bicicleta por el camino sin asfaltar. Combina bien con La Parra y Feria."},
+{id:"la-parra",n:"La Parra",lat:38.5212,lon:-6.6229,alt:518,area:78.2,pop:1286,py:2024,
+ tel:"924 68 24 11",mail:"alcaldia@laparra.es",dir:"Pl. España, 3",web:"laparra.es",
+ h:"Municipio del noroeste de la comarca, vecino de Feria y La Morera. Domina el único paso natural de la zona, en el antiguo itinerario entre Mérida y Jerez de los Caballeros. Junto con Zafra y Feria formó el núcleo inicial del señorío de los Suárez de Figueroa, y en 1394 Enrique III la cedió con Zafra. Su origen se atribuye a una casa fuerte templaria, cuyos restos se conservan a las afueras, frente al pilar de la calle Fuente. Bajo los señores de Feria llegó a tener casi 5.000 habitantes y acogió una de las comunidades judías más numerosas de Extremadura. La tradición cuenta que en la sierra de la Horca se ajusticiaba a los salteadores, y la leyenda habla de galerías subterráneas, «las morunas», que la comunicaban con castillos y sierras del entorno.",
+ s:[["Iglesia parroquial de Nuestra Señora de la Asunción","Conocida como «La Coronada». Se levantó sobre un edificio musulmán orientado a La Meca, y de época visigoda conserva la pila bautismal. En la reconstrucción intervinieron constructores mudéjares y en el siglo XV, bajo el señorío de Feria, alcanzó proporciones poco comunes en la comarca. Es gótica, de tres naves con bóvedas de crucería sobre columnas enormes y tres fachadas. La torre quedó sin terminar y tiene dos campanarios."],
+  ["Convento de Santa Clara","Edificio barroco popular del siglo XVII que, tras su rehabilitación, funciona como hospedería y restaurante. Guarda la capilla del Santísimo Cristo de las Misericordias y una talla de San Juan Bautista en alabastro."],
+  ["Fuente de las Almenas","Según algunas crónicas, es la fuente más antigua del pueblo. Está en la calle Fuente y a su alrededor, entre parrales, se repobló el lugar en la Edad Media. Canaliza el agua de la sierra por galerías subterráneas y hace poco se hallaron esgrafiados en su interior."],
+  ["Fachada de la Casa Fuerte Templaria","Los templarios levantaron aquí una fortaleza para vigilar la ruta entre Mérida y Jerez, que con el tiempo pasó a ser casa señorial. Hoy se conserva la portada, rematada por un arco carpanel. Está junto a la fuente, en la calle Fuente."]],
+ nat:["Rutas señalizadas por las sierras de María Andrés y de Feria. En primavera hay orquídeas, y a lo largo del año se hacen vuelos de parapente y carreras de montaña.","Ruta circular de 13,66 km por la Sierra Caliza, que acaba o empieza en La Parra (ver La Morera)."],
+ ac:{t:"Área con servicios prevista junto a las instalaciones deportivas y la piscina municipal; puede estar ya operativa. Se llega por la BA-155.",ll:[38.52283,-6.61067]},
+ g:"La cocina tradicional se apoya en los productos de huerta, abundantes gracias al agua del pueblo, y en el cerdo, que es el producto estrella.",
+ fi:["Las Candelas (2 de febrero) y San Blas (3 de febrero).","Carnaval y Semana Santa.","Romería de San Isidro (15 de mayo).","San Juan (24 de junio).","Fiesta patronal de Nuestra Señora de la Asunción (15 de agosto) y Feria y fiestas de agosto (último fin de semana de agosto).","Fiestas del Santísimo Cristo de las Misericordias (del 13 al 16 de septiembre, con el 14 como día grande)."],
+ v:"Combina bien con Feria y La Morera."},
+{id:"feria",n:"Feria",lat:38.5129,lon:-6.5638,alt:550,area:73.7,pop:1045,py:2024,
+ tel:"924 69 41 11",mail:"ayuntamiento@feria.es",dir:"Pl. de España, 1",web:"feria.es",dem:"coritos",
+ of:{dir:"C/ José de la Concha, 13",tel:"636 43 06 52 / 685 14 72 92",hor:"todos los días de 11 a 14 h y de 17 a 20 h"},
+ h:"Cuna del señorío de Feria, el linaje que acabó haciendo de Zafra su centro. Se han hallado restos calcolíticos y, por su posición defensiva, la habitaron celtas, romanos y árabes. En 1394 la villa pasó a Gómez Suárez de Figueroa, hijo del maestre de Santiago y origen de los condes y, más tarde, duques de Feria. Con el título de duque, concedido por Felipe II, el señorío alcanzó su mayor esplendor y se levantó buena parte del castillo. Su economía se basa en la cría de cerdos y ovejas y en el cultivo del olivo y la higuera. A sus vecinos se les llama «coritos»; el origen del apelativo no está claro.",
+ s:[["Castillo de Feria","Se levantó sobre una alcazaba árabe entre 1460 y 1513, por iniciativa de Lorenzo Suárez de Figueroa, primer conde de Feria. Es de planta rectangular y destaca la Torre del Homenaje, de gótico militar, con cuatro pisos y unos 40 m, esquinas redondeadas, matacanes y ventanales con elementos del gótico manuelino portugués. Se le llama «el Faro de Extremadura» y desde su azotea se ve buena parte del sur de Badajoz. Dentro está el Centro de Interpretación del Señorío de Feria. Abre todos los días de 11 a 14 h y de 17 a 20 h; conviene confirmar horarios."],
+  ["Iglesia parroquial de San Bartolomé","El pueblo nació junto al castillo y a una antigua ermita de la Candelaria, y con el tiempo esta iglesia pasó a ser su centro. Es de finales del siglo XV, con una sola nave de bóvedas de crucería, capilla mayor gótica, retablos barrocos del XVIII y una torre barroca de esa misma época. La portada del evangelio tiene decoración vegetal renacentista. Junto a ella está la Plaza Porticada, con arcos de ladrillo mudéjares."],
+  ["Dolmen de la Casa del Monje","Cerca del castillo, en la sierra del Molino. Conserva su cámara y su corredor."],
+  ["Paseo de la Corredera","Amplia calle peatonal que es el centro del pueblo. Une la Plaza de Extremadura, la iglesia de San Bartolomé y la Plaza de España, y tiene empedrado tradicional y faroles antiguos. Está al pie de la colina del castillo, que se ve desde casi todo el paseo. Al final hay una escultura en homenaje a la «mujer corita», símbolo del pueblo y ligado a la fiesta de las cruces."],
+  ["Ermita de los Mártires","Documentada desde el siglo XVI, aunque el edificio actual es del XVIII. Sus titulares originales son san Fabián y san Sebastián, pero su devoción se ha ido perdiendo y el culto principal ha pasado a la Virgen de la Consolación. Está en la calle Nuestra Señora de la Consolación."]],
+ mus:["Centro de Interpretación del Señorío de Feria, dentro del castillo.","Casa Museo de las Cruces de Mayo (calle José de la Concha, 11): reúne las cruces ganadoras de los concursos. Tel. 636 43 06 52."],
+ nat:["Rutas de senderismo señalizadas de distintos niveles. Los recorridos están en feria.es."],
+ ac:{t:"No hay área específica. Se puede aparcar en la carretera de Badajoz, en el punto donde los autobuses cambian de sentido, así que hay que dejar espacio. Si el vehículo es grande, conviene subir al castillo a pie.",ll:[38.51419,-6.56333]},
+ g:"Todavía no tenemos documentado ningún plato propio. Su economía gira en torno al cerdo, la oveja, el olivo y la higuera, de donde salen sus productos: carne, aceite de oliva e higos.",
+ fi:["La Candelaria (2 de febrero).","Fiestas de la Santa Cruz (del 30 de abril al 5 de mayo, con el 3 como día de la Cruz), con concursos de cruces florales. La web comarcal las señala como Fiesta de Interés Turístico Regional.","San Bartolomé, patrón (24 de agosto).","Virgen de la Consolación (8 de septiembre)."],
+ v:"Combina bien con La Parra y La Morera, que están cerca."},
+{id:"la-lapa",n:"La Lapa",lat:38.4539,lon:-6.5192,alt:466,area:8.1,pop:296,py:2024,
+ tel:"924 55 14 52",mail:"ayuntamiento@lalapa.es",dir:"C/ Sánchez Merino",web:"lalapa.es",
+ h:"El municipio más pequeño por superficie (8,1 km²), un caserío de casas blancas tranquilo y recogido. Se independizó de Zafra a mediados del siglo XIX. Su nombre viene del portugués «lapa», cueva: en el antiguo convento de San Onofre hay una pequeña cueva de la que manaba mucha agua. El convento empezó como ermita, mandada construir en 1447 por el primer conde de Feria, y su fundación como casa de contemplación se formalizó con una bula del papa Inocencio VIII de 1489. En los tejados hay palomares: los palomos deportivos son una afición muy arraigada.",
+ s:[["Iglesia parroquial de San Onofre","Templo de pequeñas proporciones levantado en 1843, de planta rectangular. Tiene una nave de tres tramos con bóveda de lunetos y varias capillas laterales."],
+  ["Ruinas del Convento de San Onofre","Antiguo convento franciscano descalzo, de ladrillo rojo, que nació como ermita y es uno de los conventos franciscanos más importantes de la provincia de Badajoz. Allí vivió San Pedro de Alcántara. Un particular lo está reconstruyendo, y para visitarlo hay que solicitarlo al Ayuntamiento."],
+  ["Cueva del convento","Pequeña cueva de la que manaba agua sin parar y de la que viene el nombre del pueblo, pues «lapa» significa cueva en portugués."]],
+ nat:["Varias rutas parten del casco urbano por las sierras. Entre marzo y abril es uno de los mejores lugares de la provincia para ver orquídeas silvestres, sin tocarlas.","Rivera Guadajira y Rivera de Zafra: zona de dehesas y charcas muy recomendada para observar aves (ver Fuente del Maestre)."],
+ ac:{t:"No hay área específica, pero hay un aparcamiento habilitado. Desde Feria se llega por un camino rural asfaltado de 8,8 km.",ll:[38.45442,-6.51842]},
+ g:"Los bollos dan nombre a una de sus fiestas, el Domingo de bollos, que se celebra el domingo siguiente al de Resurrección.",
+ fi:["Domingo de bollos (el domingo siguiente al Domingo de Resurrección).","San Isidro Labrador (15 de mayo).","San Onofre, fiestas patronales (del 11 al 13 de junio, y hasta el 14 según el calendario comarcal; el 13 se dedica también a San Antonio).","Fiesta del emigrante (un fin de semana de agosto).","Día de Todos los Santos (1 de noviembre), con romería de los vecinos."],
+ v:"Combina bien con una visita a Zafra. Pide la visita al convento en el Ayuntamiento antes de ir."},
+{id:"atalaya",n:"Atalaya",lat:38.333,lon:-6.4746,alt:502,area:22.7,pop:258,py:2024,
+ tel:"924 56 00 60",mail:"ayuntamiento@atalaya.es",dir:"C/ Cruz, 1",web:"atalaya.es",dem:"talayeros",
+ h:"Pequeño pueblo del sur de la comarca, a 5 km de Medina de las Torres. Su nombre procede probablemente del árabe «at-talai», los centinelas. Perteneció a los templarios y, tras la disolución de la Orden en 1312, pasó por varias manos y fue aldea de Burguillos del Cerro. En el siglo XVII alcanzó la categoría de villa exenta, con unos 200 habitantes. Sus casas tienen una planta baja para vivir y un piso alto, el «doblao», donde se secaban los cereales y se curaban los productos de la matanza.",
+ s:[["Iglesia parroquial de Nuestra Señora del Camino","Se reconstruyó tras un incendio por un rayo en los años sesenta. Conserva el torreón defensivo del siglo XV, que forma su cabecera, y tiene una capilla dedicada a la Virgen de las Nieves. Sus vidrieras son de José Manuel Gamero Gil y las pintaron mujeres del pueblo."],
+  ["Pilar de la República","Fuente con dos caños y un antiguo lavadero de piedra, a las afueras del pueblo. Cerca está el Pilar de Arriba (de 1902, restaurado en 2007)."],
+  ["La Fuentecina y La Fontanilla","Fuente al suroeste del pueblo, rodeada de huertas, con un solo caño a ras del suelo. Junto a ella está La Fontanilla."],
+  ["Dehesa Boyal","A 1,5 km del pueblo, con encinas centenarias, chozos, barbacoas, merenderos, parque infantil, salón comunitario y una ermita. Allí se hace la romería de San Isidro y el Teatro en la Dehesa de agosto."]],
+ nat:["Dehesa Boyal y parque de Las Barreras, con barbacoas, merenderos y zona infantil.","En el entorno hay varias fuentes, un salto de agua y antiguos molinos."],
+ ac:{t:"En la Dehesa Boyal hay una zona nivelada para parar, sin servicios; hay que avisar al Ayuntamiento porque se usa en las romerías. El casco urbano es estrecho: conviene aparcar y entrar a pie. Se llega por la BA-015, a 5 km de la EX-101.",ll:[38.32853,-6.49061]},
+ g:"La matanza del cerdo es la tradición de la casa: el «doblao» de las viviendas servía para curar sus productos. Todavía no tenemos documentado ningún plato propio.",
+ fi:["San Gregorio, patrón (9 de mayo), con verbena en la plaza y actividades lúdicas y culturales.","San Isidro (15 de mayo), con romería a la Dehesa Boyal.","Virgen de las Nieves, patrona y fiesta mayor (5 de agosto).","Teatro en la Dehesa (agosto)."],
+ v:"El casco es estrecho: aparca y entra a pie. En el entorno hay varias fuentes, un salto de agua y antiguos molinos, un buen sitio para un paseo corto."},
+{id:"medina-de-las-torres",n:"Medina de las Torres",lat:38.3436,lon:-6.4117,alt:529,area:87.4,pop:1164,py:2024,
+ tel:"924 56 00 35",mail:"ayuntamiento@medinadelastorres.es",dir:"Pl. Constitución, 1",web:"medinadelastorres.com",
+ of:{dir:"C/ Llerena, 9",tel:"669 85 13 32",web:"turismo.medinadelastorres.com",hor:"lunes a viernes de 8 a 14:30 h"},
+ h:"Municipio del sur de la comarca, a 9 km de Zafra, en plena Ruta de la Plata; su término lo recorre la Cañada Real Leonesa. Antes fue Ugultiniacum, en la Beturia céltica, y los romanos la llamaron Contributa; el nombre actual es de época árabe. Perteneció a la Orden de Santiago como cabeza de encomienda y después al conde-duque de Olivares y a la Casa de Osuna. En su término está el yacimiento de Contributa Iulia. Llegó a tener más de 30 molinos de agua en el arroyo Atarja, el río Bodión y el arroyo Zarcillo.",
+ s:[["Castillo de la Encomienda","Conocido como «Torre de los Moros», fue sede de la Orden de Santiago sobre una fortaleza de época árabe reconstruida por los cristianos. Está a las afueras, en el paraje de «Los Torreones». Las excavaciones del proyecto Alba Plata confirman una secuencia que va del siglo XIV a hoy y se conservan restos musulmanes, como un aljibe y almacenes. Hay visitas guiadas gratuitas con reserva en el Ayuntamiento."],
+  ["Iglesia parroquial de Nuestra Señora del Camino","Del siglo XIV, ligada a la Orden de Santiago (se conservan sus insignias dentro y fuera) y levantada con sillares de las ruinas de Contributa. Tiene una nave de cinco tramos con arcos apuntados, tres capillas laterales y tres pórticos que combinan plateresco y neoclásico. En el ábside octogonal está su gran retablo, obra del siglo XVI de Estacio de Bruselas, de arquitectura gótica y pinturas renacentistas, una de las más destacadas del retablo extremeño."],
+  ["Ermita de Nuestra Señora de Coronada","Del siglo XIV, es la única que se conserva de las ocho iglesias que la Orden de Santiago tuvo en el pueblo. Está cerca del castillo."],
+  ["Yacimiento de Contributa Iulia","Una de las ciudades romanas más importantes de la zona, declarada Bien de Interés Cultural. Antes fue un oppidum celta y la citan autores antiguos como Plinio el Viejo y Ptolomeo. Los primeros restos aparecieron a mediados del siglo XIX, aunque la excavación sistemática no empezó hasta principios del XXI y sigue activa; entre los hallazgos recientes hay una gran basílica romana. La visita hay que concertarla."]],
+ mus:["Centro de Interpretación de Contributa Iulia, en la casa de la Encomienda (visita con cita previa)."],
+ nat:["Área recreativa El Pilar de las Dehesas, junto al yacimiento, con merendero, barbacoas, parque infantil y pilar.","El río Bodión, que da nombre a la comarca, entra en ella por Medina de las Torres."],
+ ac:{t:"Hay un aparcamiento habilitado en el pueblo. Para visitar el yacimiento, se puede aparcar junto al área recreativa El Pilar de las Dehesas.",ll:[38.34133,-6.40867]},
+ g:"Roscas y hornazos: el pueblo dedica un día a cada dulce, el Día de las Roscas (3 de febrero) y el Día de los Hornazos (27 de abril).",
+ fi:["Día de las Roscas (3 de febrero).","Carnavales.","Día de los Hornazos (27 de abril).","Romería de San Isidro (del 14 al 18 de mayo).","Contributa Lúdica (a finales de julio; del 14 al 20 en 2025): festival con artes escénicas, conciertos y mercado.","Fiestas del Emigrante (del 15 al 18 de agosto).","Día de la Virgen de la Coronada (8 de septiembre).","Fiestas del Santísimo Cristo del Humilladero (del 13 al 16 de septiembre).","Santa Úrsula (21 de octubre)."],
+ v:"Las visitas guiadas gratuitas al castillo y a la iglesia se reservan con antelación en el Ayuntamiento, y el yacimiento se visita concertando la cita. Pasea también por el pueblo: murales, decoración con materiales reciclados y una ciudad en miniatura de piedras pintadas lo convierten en un museo al aire libre."},
+{id:"valverde-de-burguillos",n:"Valverde de Burguillos",lat:38.3272,lon:-6.5361,alt:415,area:19.7,pop:260,py:2025,
+ tel:"924 57 05 42",dir:"Plaza de España, 1",web:"valverdedeburguillos.es",
+ h:"Uno de los pueblos más pequeños de la comarca. Fue aldea de Burguillos del Cerro, como indica su nombre, y desde 1834 pertenece al partido judicial de Fregenal de la Sierra. Su «Cultura del Agua» (fuentes, lavaderos, albercas, presa, molino y fábrica de harina) fue declarada Bien de Interés Cultural en 2020.",
+ s:[["Iglesia parroquial de Nuestra Señora de la Antigua","Se levantó a finales del siglo XV con muros de mampostería, hoy encalados, en un extremo del pueblo y sobre un atrio que salva la pendiente. Tiene grandes contrafuertes y una cabecera cuadrada con espadaña y almenas, que le dan aire de fortaleza. A los pies hay una torre-espadaña del siglo XVIII. Por dentro es de una sola nave con bóveda de cañón apuntado, con un nártex y el coro a los pies."],
+  ["Fuentes y pilares de La Cultura del Agua","Conjunto declarado Bien de Interés Cultural (lugar de interés etnológico) en 2020. Incluye fuentes y abrevaderos como el Pilar y el Pocito, y fuentes para lavar como el Charco y la Reina. El Charco, antiguo lavadero, conserva un riego tradicional por turnos, con piedras envueltas en trapos que cortan y dan paso a los canales."],
+  ["Molino del Najarrillo y La Presa","Molino fechado en 1781 por una inscripción, junto a La Presa y su paseo (la web comarcal lo llama «Molino del Naranjillo»). Forman parte del mismo conjunto, que incluye también dos albercas de riego y la fábrica de harina San Luis."],
+  ["Ermita de Nuestra Señora del Valle","Es la ermita de la patrona, a las afueras. Según la web comarcal, podría haber sido en origen un convento templario y, antes, un edificio religioso tardorromano. La cabecera se remodeló en 1557. Se entra por un atrio porticado con arcos de medio punto. Tiene una sola nave con bóveda de cañón y un presbiterio cuadrado y más elevado, con bóveda estrellada."]],
+ nat:["Sendero de Las Juntas: 12,22 km, circular y fácil. Sale del Pilar, pasa por los antiguos lavaderos y la Rivera de los Frailes y llega a Las Juntas, donde el Bodión se une al Ardila. Vuelve junto a la ermita de Nuestra Señora del Valle.","Área recreativa La Presa, a orillas del Bodión, con merenderos, barbacoas y piragüismo. El material se pide al Ayuntamiento (tel. 924 57 05 42). Está a 1,5 km por un camino sin asfaltar."],
+ ac:{t:"Hay un aparcamiento para vehículos vivienda junto a la piscina municipal.",ll:[38.33025,-6.53458]},
+ g:"Los bollos de chicharrones de la panadería del pueblo y las ancas de rana, que son su especialidad.",
+ fi:["Semana Santa.","San Benito Abad, patrón (del 21 al 23 de marzo).","San Isidro Labrador (15 de mayo).","Fiestas patronales de Nuestra Señora del Valle (8 de septiembre)."],
+ v:"Combínalo con Burguillos del Cerro, que tiene castillo y puente medieval y queda cerca."},
+{id:"valencia-del-ventoso",n:"Valencia del Ventoso",lat:38.2653,lon:-6.4744,alt:493,area:99.2,pop:1870,py:2025,
+ tel:"924 56 21 27",mail:"ayuntamiento@valenciadelventoso.es",dir:"Pl. España, 1",web:"valenciadelventoso.com",
+ of:{dir:"Plaza de España, 1",tel:"924 56 21 27",web:"turismo.valenciadelventoso.com"},
+ h:"El municipio más meridional de la comarca, en las primeras estribaciones de las sierras del sur, rodeado de dehesa y monte bajo, y parte del Camino de Santiago del Sur. Perteneció a la Orden de Santiago como encomienda. Según la tradición se fundó en el paraje de «El Cañuelo», junto al arroyo Ventoso, con el nombre de Valencia de Alba Real, y después se trasladó al lugar actual para evitar las inundaciones. El casco tiene una estructura radiocéntrica en abanico, con la iglesia en el centro y el palacio-castillo en el extremo opuesto. En la comarca se apoda «atravesaos» a sus vecinos.",
+ s:[["Convento de la Concepción","Lo fundó en 1542 Íñigo de Rosales, natural del pueblo y primer rector del Colegio-Universidad Santa María de Jesús, origen de la Universidad de Sevilla. Hasta 1989 lo ocupó una comunidad de clausura de la Inmaculada Concepción, de rama franciscana; en 2011 llegaron las hermanas de la Congregación Apostólica Marta y María. Su capilla guarda un altar barroco presidido por la Inmaculada, con San José y el Cristo de la Agonía."],
+  ["Casa Fuerte de la Encomienda (Castillo de Valencia del Ventoso)","Palacio-fortaleza de la Orden de Santiago, declarado Bien de Interés Cultural en 1991. Según la web comarcal lo levantó en el siglo XV el comendador Rodrigo de Cárdenas sobre una construcción templaria y se terminó con Felipe II; otras fuentes lo llevan al XIV. Es de mampostería sobre roca viva, con planta de hexágono irregular, torre del homenaje cuadrangular, muralla almenada y un escudo de Felipe II sobre el balcón de la portada. Tras su rehabilitación se prevé abrirlo a las visitas (calle Fregenal, 3)."],
+  ["Iglesia parroquial de Nuestra Señora de la Esperanza","Del siglo XV y reformada entre los siglos XVI y XVIII. Es de cruz latina, con retablo mayor barroco bajo una cúpula sobre pechinas. Su torre almenada de ladrillo mudéjar tiene tres cuerpos, con un pórtico de arcos apuntados que da a la Portada del Perdón y cuatro gárgolas arriba. El coro guarda un órgano de mediados del siglo XVIII."],
+  ["Ermita de Nuestra Señora del Valle y plaza de toros","La ermita es el lugar de la romería de San Isidro, con casetas y actuaciones. La plaza de toros está a su lado."],
+  ["Fuente de Abajo","Símbolo del pueblo: el agua fluye por un gran menhir de 4,5 m."]],
+ nat:["Embalse de las Culebras, en el río Ardila, con un observatorio ornitológico. De aquí parte la ruta al menhir del Lagarto.","Río Ardila Alto: zona de observación de aves junto a la EX-101, en el km 29. En verano los charcos atraen abejarucos, espátulas y cigüeñas negras. Desde la margen izquierda sale el sendero Cola de Valuengo, de unos 1.500 m hasta cerca de Las Juntas.","Punta de las Juntas, donde el Bodión vierte sus aguas en el Ardila. Hay más rutas señalizadas en turismo.valenciadelventoso.com."],
+ ac:{t:"Área con servicios de agua y vaciado. Se accede por la calle Silos.",ll:[38.26725,-6.47781]},
+ g:"Su garbanzo, reconocido por su calidad desde hace siglos.",
+ fi:["San Blas (del 26 de enero al 3 de febrero en 2025).","San Isidro (15 de mayo), con romería en la ermita del Valle.","Virgen de agosto (15 de agosto).","Evocación histórica «La llegada del Comendador a la Casa del Ventoso» (24 de agosto).","Fiestas de Nuestra Señora del Valle (del 11 al 14 de septiembre, con el 12 como día de la Virgen).","Capea tradicional (septiembre)."],
+ v:"Es el pueblo más al sur de la comarca y está en el Camino de Santiago del Sur. La romería de San Isidro se celebra en la ermita de Nuestra Señora del Valle, con casetas y actuaciones."},
+{id:"calzadilla-de-los-barros",n:"Calzadilla de los Barros",lat:38.3006,lon:-6.3175,alt:561,area:52.2,pop:679,py:2025,
+ tel:"924 58 47 45",mail:"ayuntamiento@calzadilladelosbarros.es",dir:"Pl. España, 1",web:"calzadilladelosbarros.es",
+ h:"El municipio situado más al este y a mayor altitud de la comarca. Su nombre alude a una antigua calzada romana de la Vía de la Plata, que después fue ruta jacobea. Tras la Reconquista, Fernando III cedió la zona a la Orden de Santiago y Calzadilla quedó sometida a ella en 1242; ese año se creó la Hermandad de las cinco villas, de la que forma parte. Aquí nació Antonio Rodríguez Moñino, bibliógrafo y miembro de la Real Academia Española. Conserva una iglesia mudéjar del siglo XV, famosa por su retablo, y la Casa de la Encomienda, del siglo XVI.",
+ s:[["Iglesia parroquial del Divino Salvador","De los siglos XV y XVI y declarada monumento histórico-artístico nacional. Combina mampostería, ladrillo en los contrafuertes y sillares de piedra. Su ábside poligonal con almenas le da aspecto de fortaleza. Las portadas tienen arcos apuntados, y destaca la Portada del Perdón, precedida de un pequeño pórtico con bóvedas de crucería. La torre, de dos cuerpos, está junto a ella. Solo abre en horario de culto; para otra hora, hay que llamar al Ayuntamiento."],
+  ["Retablo mayor del Divino Salvador","Gran tríptico gótico del primer tercio del siglo XVI, adaptado al ábside poligonal, obra de Antón de Madrid, que tenía taller en Zafra. Tiene 28 tablas pintadas con la vida de Cristo, la Virgen y los doce apóstoles. Es uno de los retablos tardomedievales más importantes de Extremadura."],
+  ["Casa de la Encomienda","Casa solariega del siglo XVI que conserva una de sus torres."],
+  ["Ermita de Nuestra Señora de la Encarnación","Del siglo XVI, es la única que se conserva de las cuatro ermitas que tuvo el pueblo. Se entra por una arcada de medio punto, y la nave tiene bóveda de lunetos sobre arcos apuntados. En el camarín del ábside, bajo una cúpula, se venera la talla anónima de la patrona, de nogal policromado, de la misma época."]],
+ ac:{t:"No hay área específica. Se puede aparcar en la calle Miguel Ángel Blanco, junto al polideportivo, o en el aparcamiento de la piscina municipal. Se llega por la BA-040 desde la BA-069; desde ahí, la N-630 hacia el norte es mejor opción que la autovía.",ll:[38.30442,-6.31414]},
+ g:"Todavía no tenemos documentado ningún plato propio. En la comarca destacan el cerdo ibérico, con el pestorejo como especialidad.",
+ fi:["Carnavales (febrero o marzo).","Nuestra Señora de la Encarnación, patrona (25 de marzo).","San Isidro Labrador (15 de mayo).","Noche de San Juan (el sábado más próximo a esa noche).","Feria de agosto (primera semana de agosto)."],
+ v:"La iglesia guarda un retablo tardomedieval de los más importantes de Extremadura. Solo abre en horario de culto, así que confirma la visita con el Ayuntamiento (tel. 924 58 47 45)."}
+];
+/* Calendario comarcal. m=0: fecha variable. "*": toda la comarca. [mes, texto de fecha, pueblo, fiesta, inicio, fin, aprox]
+   inicio/fin: "MM-DD", "E±n" (días respecto al Domingo de Resurrección) o "SJ" (sábado más próximo al 24 de junio). aprox=1: fecha orientativa. */
+const CAL=[
+[1,"Del 26 de enero al 3 de febrero","valencia-del-ventoso","Fiestas patronales de San Blas.","01-26","02-03"],
+[2,"2 de febrero","la-parra","Las Candelas.","02-02"],
+[2,"2 de febrero","feria","La Candelaria.","02-02"],
+[2,"3 de febrero","la-parra","San Blas.","02-03"],
+[2,"3 de febrero","medina-de-las-torres","Día de las Roscas.","02-03"],
+[3,"Del 21 al 23 de marzo","valverde-de-burguillos","Fiestas de San Benito Abad, patrón.","03-21","03-23"],
+[3,"25 de marzo","calzadilla-de-los-barros","Fiestas patronales de Nuestra Señora de la Encarnación.","03-25"],
+[4,"Principios de abril","zafra","Feria de Abril y Salón del Medio Ambiente.","04-01","04-07",1],
+[4,"Abril (del 4 al 6 en 2025)","burguillos-del-cerro","Feria del Espárrago.","04-01","04-07",1],
+[4,"27 de abril","medina-de-las-torres","Día de los Hornazos.","04-27"],
+[4,"29 y 30 de abril","alconera","Fiestas de San Pedro Mártir de Verona.","04-29","04-30"],
+[4,"Del 30 de abril al 5 de mayo","feria","Fiestas de la Santa Cruz (Interés Turístico Regional).","04-30","05-05"],
+[5,"9 de mayo","atalaya","San Gregorio, patrón.","05-09"],
+[5,"9 de mayo","burguillos-del-cerro","San Gregorio, patrón.","05-09"],
+[5,"Del 14 al 18 de mayo","medina-de-las-torres","Romería de San Isidro.","05-14","05-18"],
+[5,"15 de mayo","*","Romería de San Isidro en casi todos los pueblos (en Zafra, la «Garbanzá»).","05-15"],
+[6,"Del 11 al 13 de junio","la-lapa","Fiestas patronales de San Onofre.","06-11","06-13"],
+[6,"Del 20 al 30 de junio","zafra","«De la Luna al Fuego», con el 24 (San Juan) como día central.","06-20","06-30"],
+[6,"24 de junio","burguillos-del-cerro","San Juan.","06-24"],
+[6,"24 de junio","la-parra","San Juan.","06-24"],
+[6,"Sábado más próximo al 24","calzadilla-de-los-barros","Noche de San Juan.","SJ"],
+[7,"9 de julio","burguillos-del-cerro","Perpetuo Socorro.","07-09"],
+[7,"Mediados o finales de julio","medina-de-las-torres","Contributa Lúdica (del 14 al 20 en 2025).","07-14","07-20",1],
+[7,"25 de julio","fuente-del-maestre","Santiago Apóstol.","07-25"],
+[8,"Del 1 al 3 de agosto","los-santos-de-maimona","Feria y Fiestas de Agosto.","08-01","08-03"],
+[8,"Primera semana","calzadilla-de-los-barros","Feria de Agosto.","08-01","08-07",1],
+[8,"Primera semana","puebla-de-sancho-perez","Semana del Emigrante.","08-01","08-07",1],
+[8,"5 de agosto","atalaya","Virgen de las Nieves, patrona.","08-05"],
+[8,"Del 9 al 12 de agosto","la-morera","San Lorenzo Mártir, patrón.","08-09","08-12"],
+[8,"Del 10 al 12 de agosto","burguillos-del-cerro","Ferias y fiestas de San Lorenzo.","08-10","08-12"],
+[8,"15 de agosto","la-parra","Nuestra Señora de la Asunción.","08-15"],
+[8,"15 de agosto","alconera","Virgen de los Dolores.","08-15"],
+[8,"15 de agosto","valencia-del-ventoso","Virgen de agosto.","08-15"],
+[8,"Del 15 al 18 de agosto","medina-de-las-torres","Fiestas del Emigrante.","08-15","08-18"],
+[8,"24 de agosto","feria","San Bartolomé, patrón.","08-24"],
+[8,"24 de agosto","valencia-del-ventoso","Evocación histórica «La llegada del Comendador a la Casa del Ventoso».","08-24"],
+[8,"Última semana","los-santos-de-maimona","Fiesta de la Vendimia.","08-24","08-31",1],
+[8,"Último fin de semana","la-parra","Feria y fiestas de agosto.","08-28","08-30",1],
+[8,"Todo el mes","atalaya","Teatro en la Dehesa Boyal.","08-01","08-31",1],
+[9,"7 de septiembre","burguillos-del-cerro","Nuestra Señora de la Misericordia.","09-07"],
+[9,"Del 7 al 9 de septiembre","puebla-de-sancho-perez","Fiestas de Nuestra Señora de Belén.","09-07","09-09"],
+[9,"7 y 8 de septiembre","medina-de-las-torres","Virgen de la Coronada.","09-07","09-08"],
+[9,"8 de septiembre","feria","Virgen de la Consolación.","09-08"],
+[9,"8 de septiembre","alconera","Día de Extremadura, «La Garbanzá en la Canal».","09-08"],
+[9,"8 de septiembre","valverde-de-burguillos","Nuestra Señora del Valle, patrona.","09-08"],
+[9,"8 y 9 de septiembre","los-santos-de-maimona","Fiestas patronales de la Virgen de la Estrella.","09-08","09-09"],
+[9,"Del 11 al 14 de septiembre","valencia-del-ventoso","Fiestas de Nuestra Señora del Valle.","09-11","09-14"],
+[9,"13 y 14 de septiembre","burguillos-del-cerro","Fiestas del Santo Cristo.","09-13","09-14"],
+[9,"Del 13 al 15 de septiembre","medina-de-las-torres","Fiestas del Santísimo Cristo del Humilladero.","09-13","09-15"],
+[9,"Del 13 al 16 de septiembre","la-parra","Fiestas del Santísimo Cristo de las Misericordias.","09-13","09-16"],
+[9,"Del 13 al 16 de septiembre","la-morera","Fiestas del Santísimo Cristo de los Reyes.","09-13","09-16"],
+[9,"14 de septiembre","fuente-del-maestre","Fiestas del Santísimo Cristo.","09-14"],
+[10,"Principios de octubre (del 2 al 7 en 2025)","zafra","Feria Internacional Ganadera.","10-01","10-07",1],
+[10,"Primera semana","la-morera","Fiesta del Pistacho.","10-01","10-07",1],
+[10,"21 de octubre","medina-de-las-torres","Santa Úrsula.","10-21"],
+[11,"1 de noviembre","la-lapa","Todos los Santos, con romería.","11-01"],
+[0,"Domingo de Carnaval","zafra","Bacanal de la Grasa.","E-49"],
+[0,"Febrero o marzo","*","Carnavales en la mayoría de los pueblos.","E-49","E-47"],
+[0,"Semana Santa","*","Procesiones y actos en la mayoría de los pueblos.","E-7","E0"],
+[0,"Domingo de Resurrección","zafra","Romería del Aleluya.","E0"],
+[0,"Domingo siguiente al de Resurrección","zafra","Romería de la Virgen de Belén (Quasimodo).","E7"],
+[0,"Domingo siguiente al de Resurrección","puebla-de-sancho-perez","El Torrisco o La Gira, romería en la ermita de Belén.","E7"],
+[0,"Domingo siguiente al de Resurrección","la-lapa","Domingo de bollos.","E7"]
+];
+/* Rutas y espacios naturales de la comarca (web comarcal). */
+const RUTAS=[
+["Ruta por la Sierra Caliza (sierra de María Andrés)","Circular de 13,66 km y dificultad moderada. Sale de La Morera o de La Parra por dehesas y pequeños campos, sube por un antiguo camino que parte de un horno de cal, pasa junto a las ruinas de la ermita de San Pedro y baja entre almendros y olivos. Es monte mediterráneo con muchas orquídeas silvestres."],
+["Sendero de Las Juntas (Valverde de Burguillos)","Circular de 12,22 km y fácil. Sale del Pilar, pasa por los antiguos lavaderos, sigue la Rivera de los Frailes hasta el Bodión y llega a Las Juntas, donde se une al Ardila. Vuelve junto a la ermita de Nuestra Señora del Valle."],
+["Rivera Guadajira y Rivera de Zafra","Zona entre La Lapa, Feria, Fuente del Maestre y Zafra, con dehesas, charcas y bosque de galería. Es muy recomendable para observar y fotografiar aves: águila real y perdicera, cigüeña negra, garzas, abejarucos y colonias de cigüeña blanca."],
+["Río Ardila Alto (Valencia del Ventoso)","Junto a la EX-101, en el km 29. En verano los charcos atraen abejarucos, espátulas y cigüeñas negras. Desde la margen izquierda sale el sendero Cola de Valuengo, de unos 1.500 m."],
+["ZEPA urbana de Zafra y sierra del Castellar","Zona protegida para aves que une el casco histórico de Zafra con la sierra: cernícalo primilla, vencejos, buitres leonados y, en los roquedos, avión roquero y roquero solitario."],
+["Orquídeas silvestres","Aparecen en todos los municipios, sobre todo en suelos calizos (sierra de María Andrés, sierra Calera y sierra de los Olivos). La mejor época es la primavera, y las especies más escasas están cerca de Alconera y La Lapa. Son muy frágiles: se recomienda ir con un guía y no tocarlas ni recogerlas."],
+["Piragüismo","Presa de La Albuera, en Zafra (aguas tranquilas; hacen falta autorizaciones) y área recreativa La Presa, en Valverde de Burguillos, donde el material se pide al Ayuntamiento."]
+];
+const gmap=t=>`https://www.google.com/maps/@?api=1&map_action=map&center=${t.lat},${t.lon}&zoom=15&basemap=satellite`;
+const f=n=>n.toLocaleString("es-ES"),R=Math.PI/180;
+const km=(a,b)=>{const x=(b.lon-a.lon)*R*Math.cos((a.lat+b.lat)/2*R),y=(b.lat-a.lat)*R;return Math.hypot(x,y)*6371};
+const dms=(v,p,n)=>{const a=Math.abs(v),d=Math.floor(a),m=Math.floor((a-d)*60),s=Math.round(((a-d)*60-m)*60);return `${d}°${m}′${s}″ ${v<0?n:p}`};
+const app=document.getElementById("app");
+const ESRI=(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+const tx=(lon,z)=>(lon+180)/360*2**z;
+const ty=(lat,z)=>(1-Math.log(Math.tan(lat*R)+1/Math.cos(lat*R))/Math.PI)/2*2**z;
+let tOK=0,tBad=0;
+function tileOK(){tOK++}
+function tileFail(img){tBad++;img.style.display="none";if(tBad>=3&&tOK===0){document.querySelectorAll(".satwarn").forEach(e=>e.hidden=false)}}
+const SIDE={"zafra":"l","alconera":"l","atalaya":"l","valverde-de-burguillos":"l","la-lapa":"l","burguillos-del-cerro":"l","medina-de-las-torres":"r","la-morera":"r","la-parra":"r","feria":"r","fuente-del-maestre":"r","los-santos-de-maimona":"r","puebla-de-sancho-perez":"r","valencia-del-ventoso":"r","calzadilla-de-los-barros":"l"};
+/* Mapa satélite: teselas de Esri World Imagery colocadas en proyección Web Mercator; cada pueblo en sus coordenadas exactas. */
+function satMap(towns,z,pad,single){
+ const xs=towns.map(t=>tx(t.lon,z)),ys=towns.map(t=>ty(t.lat,z));
+ const x0=Math.floor(Math.min(...xs)-pad),x1=Math.ceil(Math.max(...xs)+pad),y0=Math.floor(Math.min(...ys)-pad),y1=Math.ceil(Math.max(...ys)+pad),nx=x1-x0,ny=y1-y0;
+ let img="";for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)img+=`<img alt="" src="${ESRI(z,x0+i,y0+j)}" style="left:${(i/nx*100).toFixed(3)}%;top:${(j/ny*100).toFixed(3)}%;width:${(100/nx+.08).toFixed(3)}%;height:${(100/ny+.08).toFixed(3)}%" onload="tileOK()" onerror="tileFail(this)">`;
+ const PM=Math.max(...T.map(t=>t.pop));
+ const pins=towns.slice().sort((a,b)=>b.pop-a.pop).map(t=>{
+  const l=((tx(t.lon,z)-x0)/nx*100).toFixed(3),tp=((ty(t.lat,z)-y0)/ny*100).toFixed(3);
+  if(single)return `<span class="pin one" style="left:${l}%;top:${tp}%" role="img" aria-label="${t.n}"></span>`;
+  const d=(3.4*Math.sqrt(t.pop/PM)).toFixed(2);
+  return `<a class="pin ${SIDE[t.id]||"r"}" href="#${t.id}" style="left:${l}%;top:${tp}%;--d:${d}cqw" aria-label="${t.n}, ${f(t.pop)} habitantes: ver ficha" title="${t.n} · ${f(t.pop)} hab."><i></i><span>${t.n}</span></a>`}).join("");
+ return `<div class="sat${single?" small":""}" style="aspect-ratio:${nx}/${ny}">${img}${pins}</div>
+ <p class="satwarn" hidden>Las imágenes satélite no se cargan en esta vista. Los puntos siguen en su posición exacta. Abre el archivo descargado o la web alojada para ver el satélite.</p>
+ <p class="hint">Imágenes satélite © Esri, Maxar, Earthstar Geographics y la comunidad de usuarios de GIS.</p>`;
+}
+const MES=["Fiestas de fecha variable","Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const li=a=>`<ul class="fi">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const gml=ll=>`https://www.google.com/maps?q=${ll[0]},${ll[1]}`;
+const GUIA="https://comarcazafrariobodion.es/wp-content/uploads/2025/06/Rutas-por-Zafra-Rio-Bodion-en-Autocaravana-y-Camper-_-Guia-Digital-A5_V_300_RGB_compressed.pdf";
+const MN=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,ff=Math.floor((b+8)/25),g=Math.floor((b-ff+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)}
+function dAt(sp,y){
+ if(sp==="SJ"){const w=new Date(y,5,24).getDay();let o=6-w;if(o>3)o-=7;return new Date(y,5,24+o)}
+ if(sp[0]==="E"){const e=easter(y);return new Date(y,e.getMonth(),e.getDate()+parseInt(sp.slice(1),10))}
+ const [m,d]=sp.split("-").map(Number);return new Date(y,m-1,d)}
+/* Próximas fiestas a partir de la fecha de hoy: la primera repetición de cada fiesta que aún no ha terminado. */
+function proximas(hoy,n){
+ const t0=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()),out=[];
+ CAL.forEach((c,idx)=>{for(const y of [t0.getFullYear(),t0.getFullYear()+1]){const s=dAt(c[4],y),e=dAt(c[5]||c[4],y);if(e>=t0){out.push({c,s,e,idx});break}}});
+ out.sort((a,b)=>a.s-b.s||a.idx-b.idx);
+ return {t0,list:out.slice(0,n)}}
+function agenda(){
+ const {t0,list}=proximas(new Date(),12),BN=["#A4432A","#8A6A1F","#5C4A32"];
+ const cards=list.map((x,i)=>{
+  const [m,lab,id,txt,,,ap]=x.c,t=T.find(q=>q.id===id),dd=Math.round((x.s-t0)/864e5);
+  const mes=MN[x.s.getMonth()],yr=x.s.getFullYear();
+  const rib=ap?`<b>${mes.slice(0,3)}</b><span>aprox.<br>${yr}</span>`:`<b>${x.s.getDate()}</b><span>${mes}<br>${yr}</span>`;
+  const mm=txt.match(/\s*\(del ([^)]*?) en 2025\)/),tit=txt.replace(/\s*\(del [^)]*? en 2025\)/,"").replace(/\.$/,"");
+  const sub=(ap&&m&&!lab.toLowerCase().includes(MN[m-1])?`${lab} de ${MN[m-1]}`:lab)+(mm?` (en 2025: del ${mm[1]})`:"");
+  const cuando=dd<=0?"En curso":ap?"Fecha aproximada":dd===1?"Mañana":`Dentro de ${dd} días`;
+  const inner=`<div class="ag-top" style="--bn:${BN[i%3]}"><span class="ag-ribbon">${rib}</span><span class="ag-town">${t?t.n:"Toda la comarca"}</span></div><div class="ag-body"><h3>${tit}</h3><p class="ag-sub">${sub}</p><p class="ag-when">${cuando}</p></div>`;
+  return t?`<a class="ag-card" href="#${t.id}" aria-label="${tit}, ${t.n}: ver ficha">${inner}</a>`:`<div class="ag-card">${inner}</div>`}).join("");
+ return `<section class="agenda" aria-labelledby="ag-t"><div class="wrap"><div class="ag-head"><div><p class="ag-eyebrow">Comarca</p><h2 id="ag-t">Próximas fiestas</h2></div>
+ <div class="ag-arrows"><button type="button" class="ag-prev" aria-label="Fiestas anteriores">‹</button><button type="button" class="ag-next" aria-label="Fiestas siguientes">›</button></div></div>
+ <div class="ag-track" tabindex="0" role="region" aria-label="Próximas fiestas de los pueblos">${cards}</div>
+ <div class="ag-dots"></div>
+ <p class="ag-note">Fechas del calendario comarcal; las marcadas «aprox.» pueden variar. ¿Falta una fiesta? Escríbenos a <a href="mailto:aeffpa@aefppa.es?subject=${encodeURIComponent("Fiesta que falta en el calendario")}">aeffpa@aefppa.es</a>. <button type="button" class="ag-more">Ver todo el calendario</button></p></div></section>`}
+let agRedraw=null;
+function agInit(){
+ const tr=document.querySelector(".ag-track"),dots=document.querySelector(".ag-dots");if(!tr)return;
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,cs=[...tr.children];
+ const pitch=()=>cs.length>1?cs[1].offsetLeft-cs[0].offsetLeft:tr.clientWidth;
+ const per=()=>Math.max(1,Math.round((tr.clientWidth-8+parseFloat(getComputedStyle(tr).columnGap||"0"))/pitch()));
+ const step=()=>per()*pitch();
+ const go=x=>tr.scrollTo({left:x,behavior:reduce?"auto":"smooth"});
+ const mark=()=>{const n=dots.children.length;let i=Math.round(tr.scrollLeft/step());if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)i=n-1;[...dots.children].forEach((b,k)=>b.setAttribute("aria-current",String(k===Math.min(i,n-1))))};
+ const draw=()=>{const n=Math.max(1,Math.ceil(cs.length/per()));dots.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Ir al grupo ${i+1} de ${n}"></button>`).join("");dots.hidden=n<2;mark()};
+ dots.onclick=e=>{const b=e.target.closest("button");if(b)go([...dots.children].indexOf(b)*step())};
+ document.querySelector(".ag-prev").onclick=()=>go(tr.scrollLeft-step());
+ document.querySelector(".ag-next").onclick=()=>go(tr.scrollLeft+step());
+ document.querySelector(".ag-more").onclick=()=>{const d=document.getElementById("cal");d.open=true;d.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+ tr.addEventListener("scroll",mark,{passive:true});
+ agRedraw=draw;draw()}
+addEventListener("resize",()=>agRedraw&&agRedraw());
+function home(){
+ const PT=T.reduce((a,t)=>a+t.pop,0),AT=T.reduce((a,t)=>a+t.area,0),NM=T.reduce((a,t)=>a+t.s.length,0);
+ const nom=id=>{const t=T.find(x=>x.id===id);return t?`<a href="#${t.id}">${t.n}</a>`:"Toda la comarca"};
+ const cal=[1,2,3,4,5,6,7,8,9,10,11,0].map(m=>{const r=CAL.filter(c=>c[0]===m);return r.length?`<h3>${MES[m]}</h3><ul class="fi">${r.map(c=>`<li><b>${c[1]}</b> · ${nom(c[2])}: ${c[3]}</li>`).join("")}</ul>`:""}).join("");
+ const rut=RUTAS.map(([n,x])=>`<p class="rt"><b>${n}.</b> ${x}</p>`).join("");
+ const mus=T.filter(t=>t.mus).map(t=>`<h3><a href="#${t.id}">${t.n}</a></h3>${li(t.mus)}`).join("");
+ const ofi=T.filter(t=>t.of).map(t=>{const o=t.of;return `<li><b><a href="#${t.id}">${t.n}</a>:</b> ${[o.dir,o.tel&&`tel. ${o.tel}`,o.hor].filter(Boolean).join(" · ")}${o.web?` · <a href="https://${o.web}" rel="noopener">${o.web}</a>`:""}</li>`}).join("");
+ app.innerHTML=`<div class="wrap"><header class="top"><h1>Comarca Zafra-Río Bodión</h1><p>Quince pueblos del sur de Badajoz, entre Tierra de Barros y Sierra Morena. Pulsa un punto del mapa para ver la ficha del pueblo.</p></header>
+ ${satMap(T,12,.35,false)}
+ <p class="hint">El tamaño de cada punto es proporcional a su población. Cada punto está colocado con las coordenadas del pueblo.</p>
+ <div class="data"><div><b>15</b><span>municipios</span></div><div><b>≈ ${f(Math.round(PT/100)*100)}</b><span>habitantes (suma de las fichas)</span></div><div><b>${f(Math.round(AT))} km²</b><span>de superficie</span></div><div><b>${NM}</b><span>monumentos y lugares con ficha</span></div></div>
+ <ul class="chips">${T.map(t=>`<li><a href="#${t.id}">${t.n}</a></li>`).join("")}</ul></div>
+ ${agenda()}
+ <div class="wrap">
+ <details class="box" id="cal"><summary>Calendario de fiestas</summary><div><p class="hint">Fechas del calendario comarcal de 2025 y de las fichas de los pueblos. Pueden cambiar cada año: confírmalas antes de ir.</p>${cal}</div></details>
+ <details class="box"><summary>Rutas y naturaleza</summary><div>${rut}</div></details>
+ <details class="box"><summary>Museos y centros de interpretación</summary><div>${mus}</div></details>
+ <details class="box"><summary>Oficinas de turismo</summary><div><ul class="info">${ofi}</ul></div></details>
+ <details class="box"><summary>Viajar en autocaravana o camper</summary><div><p style="max-width:46rem">La comarca publica una guía de rutas en autocaravana y camper con el aparcamiento recomendado en cada pueblo. En las fichas de cada pueblo verás un resumen y un enlace al punto exacto.</p><p><a class="gm" href="${GUIA}" rel="noopener">Abrir la guía oficial (PDF)</a></p></div></details>
+ <p class="note">Población según el padrón del INE (año indicado en cada ficha). Coordenadas y datos tomados de fuentes públicas y de la <a href="https://comarcazafrariobodion.es" rel="noopener">web oficial de la comarca</a>, con textos redactados de nuevo. Antes de visitar, conviene confirmar horarios y teléfonos con cada Ayuntamiento.</p></div>`;
+ document.title="Comarca Zafra-Río Bodión: guía de pueblos";
+ agInit();
+}
+function town(t){
+ const z=T[0],d=t.id==="zafra"?null:km(t,z);
+ const sights=t.s.length?t.s.map(([n,x])=>`<div class="sight"><div class="photo" role="img" aria-label="Foto de ${n} pendiente">${(n&&t.img&&t.img[n])?`<img src="${t.img[n]}" alt="${n}">`:`Foto de «${n}» pendiente de añadir`}</div><div><h3>${n}</h3><p>${x}</p></div></div>`).join(""):`<p>Ficha de monumentos en ampliación.</p>`;
+ const o=t.of,inf=[];
+ const ay=[t.dir,t.tel&&`tel. ${t.tel}`].filter(Boolean).join(" · ");
+ if(ay)inf.push(`<li><b>Ayuntamiento:</b> ${ay}</li>`);
+ if(t.mail)inf.push(`<li><b>Correo:</b> <a href="mailto:${t.mail}">${t.mail}</a></li>`);
+ if(t.web)inf.push(`<li><b>Web:</b> <a href="https://${t.web}" rel="noopener">${t.web}</a></li>`);
+ if(o)inf.push(`<li><b>Oficina de turismo:</b> ${[o.dir,o.tel&&`tel. ${o.tel}`,o.hor].filter(Boolean).join(" · ")}${o.web&&o.web!==t.web?` · <a href="https://${o.web}" rel="noopener">${o.web}</a>`:""}</li>`);
+ app.innerHTML=`<div class="hero"><div class="wrap"><h1>${t.n}</h1><p>Comarca Zafra-Río Bodión · Badajoz</p></div></div>
+ <div class="wrap"><a class="back" href="#">← Volver al mapa</a>
+ <div class="data"><div><b class="coord">${t.lat.toFixed(4)}, ${t.lon.toFixed(4)}</b><span>Coordenadas (${dms(t.lat,"N","S")} ${dms(t.lon,"E","O")})</span></div>
+ <div><b>${f(t.pop)}</b><span>Habitantes (INE ${t.py})</span></div><div><b>${t.alt} m</b><span>Altitud</span></div>
+ <div><b>${f(t.area)} km²</b><span>Superficie del término</span></div>
+ ${t.dem?`<div><b>${t.dem}</b><span>Gentilicio</span></div>`:""}
+ <div><b>${d===null?"Capital":Math.round(d)+" km"}</b><span>${d===null?"de la comarca":"hasta Zafra, en línea recta"}</span></div></div>
+ <h2>Historia</h2><p style="max-width:46rem">${t.h}</p>
+ <h2>Qué ver</h2>${sights}
+ ${t.mus?`<h2>Museos y centros de interpretación</h2>${li(t.mus)}`:""}
+ ${t.nat?`<h2>Naturaleza y rutas</h2>${li(t.nat)}`:""}
+ <h2>Qué comer</h2><p style="max-width:46rem">${t.g}</p>
+ <h2>Fiestas y festivos</h2>${li(t.fi)}
+ <div class="addinfo"><b>¿Eres de ${t.n}?</b> Ayúdanos a completar esta sección con las fiestas, fechas y platos de tu pueblo escribiendo a <a href="mailto:aeffpa@aefppa.es?subject=${encodeURIComponent("Información de "+t.n)}">aeffpa@aefppa.es</a>.</div>
+ ${t.ac?`<h2>En autocaravana o camper</h2><p style="max-width:46rem">${t.ac.t}</p><p><a href="${gml(t.ac.ll)}" target="_blank" rel="noopener">Ver el punto de aparcamiento en Google Maps</a></p>`:""}
+ <h2>Consejo para el visitante</h2><p style="max-width:46rem">${t.v}</p>
+ <p><a class="gm" href="${gmap(t)}" target="_blank" rel="noopener">Ver ${t.n} en Google Maps (vista satélite)</a></p>
+ <h2>Información</h2><ul class="info">${inf.join("")}</ul>
+ <p class="note">Datos tomados de la <a href="https://comarcazafrariobodion.es" rel="noopener">web oficial de la Comarca Zafra-Río Bodión</a> y de su guía de rutas en autocaravana, con textos redactados de nuevo. Horarios, teléfonos y fechas pueden cambiar: confírmalos antes de ir. Las fotos de los monumentos están pendientes: esta página no puede cargar imágenes de otras webs, así que hay que incrustar fotos propias.</p></div>`;
+ document.title=t.n+" · Zafra-Río Bodión";
+}
+function go(id){location.hash=id}
+function route(){const t=T.find(x=>x.id===location.hash.slice(1));t?town(t):home();window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
